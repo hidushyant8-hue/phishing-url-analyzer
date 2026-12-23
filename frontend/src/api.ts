@@ -1,6 +1,8 @@
 import type { HealthResponse, HistoryItem, ScanReport, StatsResponse } from "./types";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, "") ?? "";
+const API_BASE =
+  rawApiBase && !/^https?:\/\//i.test(rawApiBase) ? `https://${rawApiBase}` : rawApiBase;
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
